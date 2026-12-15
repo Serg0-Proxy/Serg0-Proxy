@@ -2,7 +2,7 @@
 
 **`Analista de Dados`**
 
-Me chamo Sergio Christofoli Pereira, sou natural de Santa Catarina, me formei em Ciência da Computação em 2023 e atualmente atuo como Analista de Dados Jr., com formação no Bootcamp Data Analyst da Tripleten. Busco aperfeiçoar minhas habilidades e conhecimentos na área com este perfil.
+Me chamo Sergio Christofoli Pereira, tenho 25 anos e sou natural de Santa Catarina, me formei em Ciência da Computação em 2023 e atualmente sou um Analista de Dados Jr. com formação no Bootcamp Data Analyst da Tripleten. Busco aperfeiçoar minhas habilidades e conhecimentos na área com este perfil.
 
 <p align="left">
   <a href="https://github.com/Serg0-Proxy?tab=repositories&sort=stargazers">
