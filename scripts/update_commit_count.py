@@ -77,15 +77,18 @@ def main():
     for repo in repositories:
         full_name = repo["full_name"]
         branches = list(get_all_pages(f"/repos/{full_name}/branches"))
-        for branch in branches:
+        tags = list(get_all_pages(f"/repos/{full_name}/tags"))
+        refs = [("branch", item["name"]) for item in branches]
+        refs += [("tag", item["name"]) for item in tags]
+        for ref_type, ref_name in refs:
             checked_branches += 1
             commits = get_all_pages(
                 f"/repos/{full_name}/commits",
-                {"sha": branch["name"], "author": USERNAME},
+                {"sha": ref_name, "author": USERNAME},
             )
             for commit in commits:
                 unique_shas.add(commit["sha"])
-        print(f"{full_name}: {len(branches)} branches verificadas; total único até agora: {len(unique_shas)}")
+        print(f"{full_name}: {len(branches)} branches + {len(tags)} tags verificadas; total único até agora: {len(unique_shas)}")
 
     count = len(unique_shas)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -102,7 +105,7 @@ def main():
 </svg>
 '''
     OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"Concluído: {count} commits únicos em {len(repositories)} repositórios e {checked_branches} branches.")
+    print(f"Concluído: {count} commits únicos em {len(repositories)} repositórios e {checked_branches} referências (branches/tags).")
 
 if __name__ == "__main__":
     main()
