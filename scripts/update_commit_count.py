@@ -92,13 +92,14 @@ def main():
     count = len(unique_shas)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     value = f"{count:,}".replace(",", ".")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="243" viewBox="0 0 620 243" role="img" aria-labelledby="title desc">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
   <title id="title">Total de commits de {escape(USERNAME)}</title>
   <desc id="desc">{escape(value)} commits únicos em repositórios públicos e privados acessíveis ao token, em todas as branches e tags.</desc>
-  <rect x="1" y="1" width="618" height="241" rx="16" fill="#1a1b27" stroke="#414868"/>
-  <text x="34" y="59" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="1.7">TOTAL DE COMMITS</text>
-  <text x="34" y="148" fill="#7aa2f7" font-family="Segoe UI,Arial,sans-serif" font-size="51" font-weight="700">{escape(value)}</text>
-  <text x="34" y="195" fill="#9ece6a" font-family="Segoe UI,Arial,sans-serif" font-size="15">Atualizado automaticamente · repositórios públicos e privados</text>
+  <rect x="1" y="1" width="493" height="193" rx="12" fill="#1a1b27" stroke="#414868"/>
+  <text x="28" y="48" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="1.5">TOTAL DE COMMITS</text>
+  <text x="28" y="119" fill="#7aa2f7" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700">{escape(value)}</text>
+  <text x="28" y="157" fill="#9ece6a" font-family="Segoe UI,Arial,sans-serif" font-size="13">Públicos + privados · todas as branches · histórico completo</text>
+  <text x="28" y="179" fill="#565f89" font-family="Segoe UI,Arial,sans-serif" font-size="10">Atualizado automaticamente pelo GitHub Actions</text>
 </svg>
 '''
     OUTPUT.write_text(svg, encoding="utf-8")
