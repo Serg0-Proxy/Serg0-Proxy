@@ -37,27 +37,21 @@ Me chamo Sergio Christofoli Pereira, tenho 25 anos e sou natural de Santa Catari
 
 ### Estatísticas do GitHub
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="https://github.com/Serg0-Proxy">
-        <img
-          src="https://github-readme-stats.vercel.app/api?username=Serg0-Proxy&show_icons=true&include_all_commits=true&theme=tokyonight"
-          alt="Estatísticas do GitHub"
-          width="420"
-          height="180"
-        />
-      </a>
-    </td>
-    <td align="center" width="50%">
-      <a href="https://github.com/Serg0-Proxy">
-        <img
-          src="https://github-readme-stats.vercel.app/api/top-langs/?username=Serg0-Proxy&layout=compact&langs_count=6&theme=tokyonight"
-          alt="Linguagens mais utilizadas"
-          width="420"
-          height="180"
-        />
-      </a>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://github.com/Serg0-Proxy">
+    <img
+      src="https://github-readme-stats.vercel.app/api?username=Serg0-Proxy&show_icons=true&include_all_commits=true&theme=tokyonight"
+      alt="Estatísticas do GitHub"
+      width="420"
+      height="180"
+    />
+  </a>
+  <a href="https://github.com/Serg0-Proxy">
+    <img
+      src="https://github-readme-stats.vercel.app/api/top-langs/?username=Serg0-Proxy&layout=compact&langs_count=6&theme=tokyonight"
+      alt="Linguagens mais utilizadas"
+      width="420"
+      height="180"
+    />
+  </a>
+</div>
