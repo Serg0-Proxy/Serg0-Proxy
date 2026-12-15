@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title">
+  <title id="title">Total de commits próprios</title>
+  <rect x="1" y="1" width="493" height="193" rx="12" fill="#1a1b27" stroke="#414868"/>
+  <text x="28" y="48" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="1.5">TOTAL DE COMMITS</text>
+  <text x="28" y="119" fill="#7aa2f7" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700">Aguardando token</text>
+  <text x="28" y="157" fill="#9ece6a" font-family="Segoe UI,Arial,sans-serif" font-size="13">Configure COMMITS_TOKEN nas secrets do repositório</text>
+</svg>
