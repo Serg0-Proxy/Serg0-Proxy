@@ -38,14 +38,20 @@ Me chamo Sergio Christofoli Pereira, tenho 25 anos e sou natural de Santa Catari
 ### Estatísticas do GitHub
 
 <div align="center">
-  <img
-    height="180"
-    src="https://github-readme-stats.vercel.app/api?username=Serg0-Proxy&show_icons=true&include_all_commits=true&theme=tokyonight"
-    alt="Estatísticas do GitHub"
-  />
-  <img
-    height="180"
-    src="https://github-readme-stats.vercel.app/api/top-langs/?username=Serg0-Proxy&layout=compact&langs_count=6&theme=tokyonight"
-    alt="Linguagens mais utilizadas"
-  />
+  <a href="https://github.com/Serg0-Proxy">
+    <img
+      align="center"
+      height="180"
+      src="https://github-readme-stats.vercel.app/api?username=Serg0-Proxy&show_icons=true&include_all_commits=true&theme=tokyonight&card_width=400"
+      alt="Estatísticas do GitHub"
+    />
+  </a>
+  <a href="https://github.com/Serg0-Proxy">
+    <img
+      align="center"
+      height="180"
+      src="https://github-readme-stats.vercel.app/api/top-langs/?username=Serg0-Proxy&layout=compact&langs_count=6&theme=tokyonight&card_width=400"
+      alt="Linguagens mais utilizadas"
+    />
+  </a>
 </div>
