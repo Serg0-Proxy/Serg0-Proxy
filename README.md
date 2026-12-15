@@ -75,7 +75,7 @@ Me chamo Sergio Christofoli Pereira, tenho 25 anos e sou natural de Santa Catari
     alt="Total de commits próprios"
     height="200"
     style="padding-right: 10px;"
-    src="./stats/total-commits.svg"
+    src="./stats/total-commits.svg?v=20261214"
   />
   <img 
     align="left" 
