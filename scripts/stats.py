@@ -1,4 +1,4 @@
-"""Gera stats/stats.svg: os dois cards em UMA imagem, logo com a mesma altura sempre."""
+"""Gera stats/stats.svg: um card único com linguagens e números do perfil."""
 import json, os, sys, urllib.request
 from pathlib import Path
 from xml.etree import ElementTree
@@ -6,15 +6,15 @@ from xml.sax.saxutils import escape
 
 USER = "Serg0-Proxy"
 OUT = Path(__file__).resolve().parent.parent / "stats" / "stats.svg"
-W, H, CARD_Y, CARD_H = 800, 200, 1, 198
+W, H = 800, 196
+MAX_ITEMS = 8
 
 QUERY = """query($login:String!,$cursor:String){user(login:$login){
- followers{totalCount} pullRequests{totalCount} issues{totalCount}
- contributionsCollection{totalPullRequestReviewContributions}
+ pullRequests{totalCount} issues{totalCount}
  repositoriesContributedTo(contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
  repositories(first:100,after:$cursor,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
   pageInfo{hasNextPage endCursor}
-  nodes{stargazerCount languages(first:100){edges{size node{name color}}}}}}}"""
+  totalCount nodes{name stargazerCount languages(first:100){edges{size node{name color}}}}}}}"""
 
 def api(path, body=None):
     req = urllib.request.Request(
@@ -34,6 +34,8 @@ def fetch():
         u = api("graphql", {"query": QUERY, "variables": {"login": USER, "cursor": cursor}})["data"]["user"]
         for repo in u["repositories"]["nodes"]:
             stars += repo["stargazerCount"]
+            if repo["name"].lower() == USER.lower():
+                continue  # o código deste perfil não é portfólio
             for e in repo["languages"]["edges"]:
                 name = e["node"]["name"]
                 size, _ = langs.get(name, (0, None))
@@ -48,57 +50,57 @@ def fetch():
         "prs": u["pullRequests"]["totalCount"],
         "issues": u["issues"]["totalCount"],
         "contributed": u["repositoriesContributedTo"]["totalCount"],
-        "followers": u["followers"]["totalCount"],
-        "reviews": u["contributionsCollection"]["totalPullRequestReviewContributions"],
+        "repos": u["repositories"]["totalCount"],
         "langs": sorted(((n, s, c) for n, (s, c) in langs.items()), key=lambda x: -x[1]),
     }
 
-def rank(d):
-    """Mesma fórmula do github-readme-stats (com todos os commits)."""
-    exp = lambda x: 1 - 2 ** -x
-    log = lambda x: x / (1 + x)
-    parts = [(2, exp(d["commits"] / 1000)), (3, exp(d["prs"] / 50)), (1, exp(d["issues"] / 25)),
-             (1, exp(d["reviews"] / 2)), (4, log(d["stars"] / 50)), (1, log(d["followers"] / 10))]
-    score = sum(w * v for w, v in parts) / sum(w for w, _ in parts)
-    pct = (1 - score) * 100
-    levels = [(1, "S"), (12.5, "A+"), (25, "A"), (37.5, "A-"), (50, "B+"), (62.5, "B"), (75, "B-"), (87.5, "C+")]
-    return next((l for t, l in levels if pct <= t), "C"), score
+def percents(sizes):
+    """Percentuais com uma casa que sempre somam 100,0 (método dos maiores restos)."""
+    total = sum(sizes)
+    exact = [1000 * s / total for s in sizes]
+    tenths = [int(v) for v in exact]
+    order = sorted(range(len(sizes)), key=lambda i: tenths[i] - exact[i])
+    for i in order[:1000 - sum(tenths)]:
+        tenths[i] += 1
+    return [t / 10 for t in tenths]
+
+def group(langs):
+    """Até 8 itens; o excedente vira "Outras" para nada sumir da conta."""
+    if len(langs) <= MAX_ITEMS:
+        return langs
+    rest = sum(s for _, s, _ in langs[MAX_ITEMS - 1:])
+    return langs[:MAX_ITEMS - 1] + [("Outras", rest, "#888888")]
 
 def text(x, y, value, cls="s", anchor="start"):
     return f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
-def card(x, width, title):
-    return (f'<rect x="{x}" y="{CARD_Y}" width="{width}" height="{CARD_H}" rx="6" fill="#1a1b27" stroke="#e4e2e2"/>'
-            + text(x + 24, 36, title, "h"))
+def footer(d):
+    """Números em texto discreto; zeros não aparecem."""
+    items = [f'{d["commits"]} commits', f'{d["repos"]} repositórios públicos']
+    optional = [("estrelas", "stars"), ("PRs", "prs"), ("issues", "issues"),
+                ("contribuições a outros projetos no último ano", "contributed")]
+    items += [f"{d[key]} {label}" for label, key in optional if d[key] > 0]
+    return [" · ".join(items[i:i + 3]) for i in range(0, len(items), 3)]
 
 def render(d):
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Estatísticas do GitHub">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Tecnologias e números do GitHub">',
            "<style>text{font-family:'Segoe UI',Ubuntu,Arial,sans-serif}.h{font-size:18px;font-weight:600;fill:#70a5fd}"
-           ".s{font-size:13px;font-weight:600;fill:#38bdae}.r{font-size:24px;font-weight:800;fill:#38bdae}</style>",
-           card(1, 468, "Estatísticas do GitHub de SergioC")]
-    rows = [("Total de estrelas", "stars"), ("Total de commits", "commits"), ("Total de PRs", "prs"),
-            ("Total de issues", "issues"), ("Contribuiu para (ano passado)", "contributed")]
-    for i, (label, key) in enumerate(rows):
-        y = 70 + i * 26
-        out += [text(25, y, label + ":"), text(330, y, d[key], anchor="end")]
-    letter, score = rank(d)
-    out += ['<circle cx="405" cy="120" r="40" fill="none" stroke="#2c3552" stroke-width="6"/>',
-            f'<circle cx="405" cy="120" r="40" fill="none" stroke="#70a5fd" stroke-width="6" pathLength="100" '
-            f'stroke-dasharray="{score * 100:.2f} 100" transform="rotate(-90 405 120)"/>',
-            text(405, 129, letter, "r", "middle"),
-            card(479, 320, "Tecnologias")]
-    total = sum(s for _, s, _ in d["langs"])
-    top = d["langs"][:6]
-    shown = sum(s for _, s, _ in top)
-    x = 503.0
-    for _, size, color in top:
-        w = 272 * size / shown
-        out.append(f'<rect x="{x:.2f}" y="56" width="{w:.2f}" height="8" fill="{escape(color)}"/>')
+           ".s{font-size:13px;font-weight:600;fill:#38bdae}.f{font-size:12px;fill:#8b93b8}</style>",
+           f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="#1a1b27" stroke="#e4e2e2"/>',
+           text(24, 36, "Tecnologias", "h")]
+    items = group(d["langs"])
+    sizes = [s for _, s, _ in items]
+    x = 24.0
+    for _, size, color in items:
+        w = (W - 48) * size / sum(sizes)
+        out.append(f'<rect x="{x:.2f}" y="54" width="{w:.2f}" height="10" fill="{escape(color)}"/>')
         x += w
-    for i, (name, size, color) in enumerate(top):
-        cx, cy = 503 + (i % 2) * 140, 92 + (i // 2) * 28
+    for i, ((name, _, color), pct) in enumerate(zip(items, percents(sizes))):
+        cx, cy = 24 + (i % 4) * 192, 94 + (i // 4) * 28
         out += [f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{escape(color)}"/>',
-                text(cx + 15, cy, f"{name[:12]} {100 * size / total:.1f}%")]
+                text(cx + 15, cy, f"{'Jupyter' if name == 'Jupyter Notebook' else name[:12]} {pct:.1f}%")]
+    for i, line in enumerate(footer(d)):
+        out.append(text(24, 160 + i * 20, line, "f"))
     return "\n".join(out + ["</svg>", ""])
 
 def write(d, path=OUT):

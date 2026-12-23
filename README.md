@@ -68,5 +68,10 @@ Me chamo Sergio Christofoli Pereira, tenho 25 anos e sou natural de Santa Catari
 <br/>
 <br/>
 
+### Projetos em destaque
+
+- **[Dashboard da Economia Brasileira](https://github.com/Serg0-Proxy/Dashboard-Economia-Brasileira)**: o que o mercado esperava (Boletim Focus) bate com o que aconteceu? Painel com inflação, juros, PIB, câmbio e mais, feito com Python e SQL. [Ver dashboard](https://serg0-proxy.github.io/Dashboard-Economia-Brasileira/)
+- **[Pesquisas Eleitorais 2026](https://github.com/Serg0-Proxy/Pesquisas-Eleitorais-2026)**: como evoluíram as pesquisas do 2º turno presidencial? Médias e gráficos com pandas e Plotly. [Ver dashboard](https://serg0-proxy.github.io/Pesquisas-Eleitorais-2026/)
+
 ### Estatísticas
 <img alt="Estatísticas do GitHub e tecnologias" src="./stats/stats.svg" width="800" />

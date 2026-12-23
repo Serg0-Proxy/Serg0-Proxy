@@ -1,0 +1,4 @@
+#!/bin/sh
+# roda os testes antes de cada commit
+PY=$(command -v python || command -v python3)
+exec "$PY" -B -m unittest discover -s tests
