@@ -2,17 +2,23 @@
 <style>text{font-family:'Segoe UI',Ubuntu,Arial,sans-serif}.h{font-size:18px;font-weight:600;fill:#70a5fd}.s{font-size:13px;font-weight:600;fill:#38bdae}.f{font-size:12px;fill:#8b93b8}</style>
 <rect x="1" y="1" width="798" height="194" rx="6" fill="#1a1b27" stroke="#e4e2e2"/>
 <text x="24" y="36" class="h" text-anchor="start">Tecnologias</text>
-<rect x="24.00" y="54" width="572.31" height="10" fill="#3572A5"/>
-<rect x="596.31" y="54" width="76.84" height="10" fill="#a52a22"/>
-<rect x="673.15" y="54" width="58.79" height="10" fill="#f1e05a"/>
-<rect x="731.94" y="54" width="44.06" height="10" fill="#663399"/>
+<rect x="24.00" y="54" width="553.90" height="10" fill="#3572A5"/>
+<rect x="577.90" y="54" width="74.37" height="10" fill="#a52a22"/>
+<rect x="652.27" y="54" width="56.90" height="10" fill="#f1e05a"/>
+<rect x="709.17" y="54" width="42.64" height="10" fill="#663399"/>
+<rect x="751.81" y="54" width="13.06" height="10" fill="#DA5B0B"/>
+<rect x="764.88" y="54" width="11.12" height="10" fill="#e38c00"/>
 <circle cx="29" cy="90" r="5" fill="#3572A5"/>
-<text x="39" y="94" class="s" text-anchor="start">Python 76.1%</text>
+<text x="39" y="94" class="s" text-anchor="start">Python 73.6%</text>
 <circle cx="221" cy="90" r="5" fill="#a52a22"/>
-<text x="231" y="94" class="s" text-anchor="start">Jinja 10.2%</text>
+<text x="231" y="94" class="s" text-anchor="start">Jinja 9.9%</text>
 <circle cx="413" cy="90" r="5" fill="#f1e05a"/>
-<text x="423" y="94" class="s" text-anchor="start">JavaScript 7.8%</text>
+<text x="423" y="94" class="s" text-anchor="start">JavaScript 7.6%</text>
 <circle cx="605" cy="90" r="5" fill="#663399"/>
-<text x="615" y="94" class="s" text-anchor="start">CSS 5.9%</text>
-<text x="24" y="160" class="f" text-anchor="start">96 commits · 6 repositórios públicos</text>
+<text x="615" y="94" class="s" text-anchor="start">CSS 5.7%</text>
+<circle cx="29" cy="118" r="5" fill="#DA5B0B"/>
+<text x="39" y="122" class="s" text-anchor="start">Jupyter 1.7%</text>
+<circle cx="221" cy="118" r="5" fill="#e38c00"/>
+<text x="231" y="122" class="s" text-anchor="start">SQL 1.5%</text>
+<text x="24" y="160" class="f" text-anchor="start">103 commits · 6 repositórios públicos</text>
 </svg>
