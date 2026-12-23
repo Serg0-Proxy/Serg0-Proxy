@@ -2,30 +2,49 @@ name: Atualizar estatísticas do perfil
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # a cada 6 horas
-  workflow_dispatch:         # permite rodar manualmente
+    - cron: "17 */6 * * *"   # fora da hora cheia, quando há menos fila
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["stats/**"]
+  pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  update:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
 
-      - name: Baixar cards
-        run: |
-          mkdir -p stats
-          curl -sL "https://github-stats-extended.vercel.app/api?username=Serg0-Proxy&show_icons=true&theme=tokyonight&include_all_commits=true&locale=pt-br" \
-            -o stats/github-stats.svg
-          curl -sL "https://github-stats-extended.vercel.app/api/top-langs/?username=Serg0-Proxy&theme=tokyonight&layout=compact&custom_title=Tecnologias&langs_count=9" \
-            -o stats/top-langs.svg
-
+  update:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: update-stats
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Gerar o card
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/stats.py
       - name: Commit se houver mudança
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/
-          git diff --staged --quiet || git commit -m "chore: atualiza estatísticas do perfil"
+          git add stats/stats.svg
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: atualiza estatísticas do perfil"
+          git pull --rebase
           git push
+      - name: Impedir que o agendamento seja desativado por inatividade
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable update-stats.yml --repo "$GITHUB_REPOSITORY"
