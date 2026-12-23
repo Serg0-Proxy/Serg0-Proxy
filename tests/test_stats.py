@@ -61,5 +61,10 @@ class Test(unittest.TestCase):
         files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertNotIn("__pycache__", files)
 
+    def test_arquivos_essenciais_nao_foram_apagados(self):
+        for name in (".github/workflows/update-stats.yml", ".githooks/pre-commit",
+                     "scripts/stats.py", "stats/stats.svg", "README.md"):
+            self.assertTrue((ROOT / name).is_file(), f"arquivo apagado: {name}")
+
 if __name__ == "__main__":
     unittest.main()
